@@ -5,6 +5,448 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b19">
 <title>Para Susy — Una Navidad especial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--pine:#14251f;--pine2:#20372e;--cream:#f6f0e5;--paper:#f8f3e9;--gold:#c9a66b;--ink:#20241f;--muted:#b9b4a7}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--pine);color:var(--cream);font-family:"DM Sans",sans-serif;font-weight:300}
+button{font:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snow{position:absolute;top:-20px;color:#fff;opacity:.65;text-shadow:0 0 9px #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0) rotate(300deg)}}
+#book{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden}
+.page{position:absolute;inset:0;display:none;overflow:hidden;padding:34px 24px 82px;animation:pageIn .45s ease both}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.hero{align-items:center;justify-content:center;text-align:center;padding:70px 20px;background:radial-gradient(ellipse at 50% 48%,#43564755 0,transparent 55%),linear-gradient(180deg,#0b1512 0%,#172920 65%,#14251f 100%)}
+.hero:before{content:"";position:absolute;inset:18px;border:1px solid #c9a66b55;pointer-events:none}
+.hero-content{max-width:850px;position:relative}
+.eyebrow,.kicker{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#b18d56}
+.hero h1{font:400 clamp(70px,14vw,150px)/.9 "Playfair Display",serif;letter-spacing:-.06em;margin:30px 0 18px}
+.hero h1 em{display:block;color:#e4c995;font-weight:400}
+.hero-sub{font:italic clamp(18px,3vw,25px)/1.6 "Playfair Display",serif;color:#e8dfd0;max-width:590px;margin:0 auto}
+.hero-star{font-size:25px;color:var(--gold);margin:25px 0;letter-spacing:.45em}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:14px 23px;border:1px solid var(--gold);color:var(--cream);background:transparent;text-transform:uppercase;letter-spacing:.15em;font-size:10px;cursor:pointer;transition:.3s}
+.cta:hover{background:var(--gold);color:var(--pine)}
+.cta span{font-size:17px}
+.scrollhint{position:absolute;bottom:27px;left:0;width:100%;text-align:center;font-size:9px;letter-spacing:.25em;color:#d3c7b4;text-transform:uppercase}
+.memories,.letter-page,.music-page{background:var(--cream);color:var(--ink);align-items:center;justify-content:center}
+.wrap,.letter-wrap,.music-wrap{width:min(1080px,100%);margin:auto}
+.section-top{text-align:center;margin:0 auto 24px;max-width:780px}
+.kicker{color:#9a7849}
+h2{font:400 clamp(34px,5vw,58px)/1.05 "Playfair Display",serif;margin:10px 0 12px;color:#27362e}
+h2 em{color:#9a6b59}
+.intro{max-width:650px;margin:0 auto;color:#68665e;font:400 clamp(13px,1.5vw,17px)/1.55 "Playfair Display",serif}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:clamp(145px,33vh,270px);gap:12px}
+.memory{position:relative;min-width:0;overflow:hidden;background:#d8d0c2;isolation:isolate}
+.memory img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s,filter .8s;filter:saturate(.88)}
+.memory:hover img{transform:scale(1.05);filter:saturate(1)}
+.memory:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#111b19c9);z-index:0;pointer-events:none}
+.memory .caption{position:absolute;z-index:1;bottom:12px;left:10px;right:8px;color:white;font:italic clamp(11px,1.3vw,17px)/1.25 "Playfair Display",serif;text-shadow:0 2px 10px #0008}
+.memory.missing{display:grid;place-items:center;padding:10px;color:#746b5d;text-align:center;font:italic 15px "Playfair Display",serif}
+.page-note{text-align:center;color:#8c8579;font-size:9px;letter-spacing:.2em;margin-top:15px}
+.compact{margin-bottom:20px}
+.quote-page{background:var(--pine2);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px}
+.quote-mark{font:100px/.7 "Playfair Display",serif;color:#d2b47d66}
+.quote{max-width:790px;margin:20px auto;font:italic clamp(25px,4vw,42px)/1.45 "Playfair Display",serif;color:var(--cream)}
+.quote span{color:#e4c995}
+.quote-page .kicker{color:#d2b47d}
+.letter-page{background:#e9dfcf;overflow:hidden;align-items:center;padding-top:clamp(20px,4vh,42px)}
+.letter-wrap{max-width:850px;margin:auto}
+.letter-page .section-top{margin-bottom:16px}
+.letter-card{max-width:780px;margin:auto;background:var(--paper);padding:clamp(20px,3vw,35px) clamp(24px,5vw,58px);box-shadow:0 20px 65px #4b3c2518;position:relative;border:1px solid #d8cbb5}
+.letter-card:before{content:"";position:absolute;inset:9px;border:1px solid #d7c7a8;pointer-events:none}
+.letter-top{text-align:center;color:#9a7849;font:italic 21px "Playfair Display",serif;margin-bottom:16px;position:relative}
+.letter-text{position:relative;font:400 clamp(13px,1.25vw,15px)/1.55 "Playfair Display",serif;color:#46483f}
+.letter-text p{margin:0 0 10px}
+.sign{position:relative;font:italic 22px "Playfair Display",serif;color:#8c5e54;margin-top:14px}
+.music-page{background:#f6f0e5}
+.music-wrap{max-width:760px}
+.music-box{max-width:620px;margin:auto;background:var(--pine);color:var(--cream);padding:30px 25px;text-align:center;position:relative;overflow:hidden}
+.music-box:before{content:"";position:absolute;inset:10px;border:1px solid #c9a66b66;pointer-events:none}
+.vinyl{width:105px;height:105px;border-radius:50%;margin:0 auto 18px;background:repeating-radial-gradient(circle,#242722 0 3px,#34372f 4px 5px);display:grid;place-items:center;box-shadow:0 8px 28px #0007;position:relative}
+.vinyl:before{content:"";width:33px;height:33px;border-radius:50%;background:#c9a66b;border:5px solid #e4d5b7;box-shadow:0 0 0 3px #584a36}
+.vinyl span{position:absolute;color:#243026;font-size:12px;z-index:1}
+.vinyl.playing{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-title{font:italic 25px "Playfair Display",serif;color:#e4c995}
+.music-button{position:relative;margin-top:20px;padding:12px 23px;border:1px solid var(--gold);background:transparent;color:var(--cream);cursor:pointer}
+.music-button:hover{background:var(--gold);color:var(--pine)}
+.music-help{position:relative;font-size:10px;letter-spacing:.04em;color:#c5b9a6;margin:13px auto 0;line-height:1.6;max-width:470px}
+.closing{background:var(--pine);align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.closing .kicker{color:var(--gold)}
+.closing h2{color:#f3e8d7;font-size:clamp(48px,9vw,92px);margin:20px 0}
+.closing h2 em{color:#e4c995}
+.closing p{max-width:580px;margin:5px auto 0;color:#d1c9bc;font:italic clamp(16px,2vw,20px)/1.7 "Playfair Display",serif}
+.closing-sign{font:italic 27px "Playfair Display",serif;color:#e4c995;margin-top:25px}
+.closing-foot{position:absolute;bottom:28px;font-size:9px;letter-spacing:.18em;color:#9d9b8c;text-transform:uppercase}
+.page-nav{position:fixed;z-index:30;left:50%;bottom:13px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:7px 14px;background:#0b1511eF;border:1px solid #c9a66b77;color:var(--cream);border-radius:30px;backdrop-filter:blur(8px)}
+.page-nav button{border:0;background:transparent;color:#e4c995;font-size:22px;cursor:pointer;padding:1px 8px}
+.page-nav button:disabled{opacity:.25;cursor:default}
+.page-nav span{font-size:10px;letter-spacing:.15em;min-width:40px;text-align:center}
+.lightbox{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:55px 55px 70px;background:#050907ed;backdrop-filter:blur(8px)}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:78vh;object-fit:contain}
+.lightbox p{position:absolute;bottom:18px;color:#e8d9bd;font:italic 17px "Playfair Display",serif;text-align:center}
+.lightbox button{position:absolute;border:0;background:transparent;color:#fff8ec;cursor:pointer}
+.lightbox .close{top:15px;right:22px;font-size:38px}
+.lightbox .prev,.lightbox .next{top:50%;transform:translateY(-50%);font-size:48px}
+.lightbox .prev{left:8px}.lightbox .next{right:8px}
+@media(max-width:760px){
+ .page{padding:22px 15px 75px}
+ .memories{align-items:center}
+ .section-top{margin-bottom:16px}
+ .gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(105px,22vh));gap:7px}
+ .memory .caption{font-size:clamp(9px,2vw,12px);left:6px;bottom:7px}
+ .letter-page{padding-top:15px}
+ .letter-card{padding:19px 20px}
+ .letter-text{font-size:13px;line-height:1.45}
+ .letter-text p{margin-bottom:8px}
+ .letter-top{margin-bottom:10px;font-size:19px}
+ .letter-page .section-top h2{font-size:32px;margin:5px}
+ .letter-page .intro{font-size:12px}
+ .music-box{padding:25px 17px}
+}
+@media(max-width:430px){
+ .eyebrow,.kicker{font-size:8px;letter-spacing:.22em}
+ .hero h1{font-size:76px}
+ .hero-sub{font-size:18px}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(80px,19vh))}
+ .memory .caption{font-size:10px}
+ .page-note{margin-top:9px}
+ .letter-card{padding:16px 17px}
+ .letter-text{font-size:12px;line-height:1.4}
+ .letter-text p{margin-bottom:7px}
+ .letter-page .section-top{margin-bottom:10px}
+ .lightbox{padding:45px 35px 65px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
-<body><p>placeholder - will update</p></body>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<audio id="song" src="audio/cancion.mp3" preload="auto" loop></audio>
+
+<main id="book">
+  <section class="page hero active">
+    <div class="hero-content">
+      <div class="eyebrow">Una pequeña sorpresa de Navidad · 2026</div>
+      <h1>Para <em>Susy</em></h1>
+      <p class="hero-sub">Hay personas que se convierten en un recuerdo bonito, de esos que el tiempo no consigue borrar.</p>
+      <div class="hero-star">✧　❄　✧</div>
+      <button class="cta next-page" type="button">Entrar a este pequeño mundo <span>→</span></button>
+    </div>
+    <div class="scrollhint">Una pequeña historia hecha con cariño</div>
+  </section>
+
+  <section class="page memories">
+    <div class="wrap">
+      <div class="section-top">
+        <div class="kicker">01 · Lo que permanece</div>
+        <h2>Un álbum de <em>instantes.</em></h2>
+        <p class="intro">No hacen falta grandes palabras cuando una fotografía puede devolvernos, por un instante, a un momento que nos hizo felices.</p>
+      </div>
+      <div class="gallery" id="gallery1"></div>
+      <div class="page-note">Recuerdos que guardo con cariño · 1 de 3</div>
+    </div>
+  </section>
+
+  <section class="page memories">
+    <div class="wrap">
+      <div class="section-top compact">
+        <div class="kicker">01 · Lo que permanece</div>
+        <h2>Hay momentos que <em>se quedan.</em></h2>
+        <p class="intro">Algunas fotos me llevan de vuelta a días que recuerdo con una sonrisa.</p>
+      </div>
+      <div class="gallery" id="gallery2"></div>
+      <div class="page-note">Recuerdos que guardo con cariño · 2 de 3</div>
+    </div>
+  </section>
+
+  <section class="page memories">
+    <div class="wrap">
+      <div class="section-top compact">
+        <div class="kicker">01 · Lo que permanece</div>
+        <h2>Y todavía sonrío <em>al recordarlos.</em></h2>
+        <p class="intro">Gracias por los momentos compartidos y por todo lo bonito que hubo.</p>
+      </div>
+      <div class="gallery" id="gallery3"></div>
+      <div class="page-note">Recuerdos que guardo con cariño · 3 de 3</div>
+    </div>
+  </section>
+
+  <section class="page quote-page">
+    <div class="quote-mark">“</div>
+    <p class="quote">A veces, alguien llega a nuestra vida y deja una luz que <span>seguimos recordando con cariño.</span></p>
+    <div class="hero-star">✧　❄　✧</div>
+    <div class="kicker">02 · Algo que nace del corazón</div>
+  </section>
+
+  <section class="page letter-page">
+    <div class="letter-wrap">
+      <div class="section-top">
+        <div class="kicker">02 · Algo que nace del corazón</div>
+        <h2>Una carta para <em>ti.</em></h2>
+        <p class="intro">No sé muy bien cómo empezar, pero quería escribirte esto porque hay muchas cosas que todavía llevo dentro.</p>
+      </div>
+      <article class="letter-card">
+        <div class="letter-top">Querida Susy:</div>
+        <div class="letter-text">
+          <p>He pensado muchísimo en nosotros y en todo lo que vivimos. No te voy a mentir: mientras veía estas fotos se me llenaron los ojos de lágrimas. Me acordé de cuando fui feliz contigo, de nuestras ocurrencias, de las conversaciones y de tantos momentos que quizá en ese tiempo parecían pequeños, pero que hoy significan un montón para mí.</p>
+          <p>También me acuerdo de las cosas que alguna vez imaginamos: tener nuestra casita, un negocio, un monito… Son detalles que se me quedaron grabados. A veces me descubro pensando en cómo habría sido vivir todo eso a tu lado.</p>
+          <p>Sé que me equivoqué. No supe valorarte como merecías y muchas veces, cuando te decía que merecías a alguien mejor que yo, no me daba cuenta de que en el fondo yo quería ser esa persona. Me arrepiento de no haberlo demostrado cuando todavía tenía la oportunidad. No te digo que aprendí para que me creas porque sí; sé que eso solo se demuestra con el tiempo y con hechos.</p>
+          <p>También sé lo que me pediste: que no te espere, que no espere nada de ti nunca más. Entiendo que quizá para ti todo esto ya dejó de tener importancia, y aunque me duela, no quiero discutir lo que sientes ni hacer como si no lo hubiera escuchado.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page letter-page">
+    <div class="letter-wrap">
+      <div class="section-top compact">
+        <div class="kicker">02 · Desde lo más sincero</div>
+        <h2>Lo que todavía <em>siento.</em></h2>
+      </div>
+      <article class="letter-card">
+        <div class="letter-text">
+          <p>No te voy a mentir: todavía te extraño muchísimo y hay una parte de mí que, en silencio, sigue guardando la ilusión de que algún día podamos compartir esas cosas que soñamos. No sé si ese día llegará; tal vez nunca pase. No te escribo esto para que cargues con esa espera ni para pedirte que cambies de opinión. Solo quería ser honesto con lo que siento.</p>
+          <p>Me gustaría poder verte y hablar contigo, y si algún día tú también quisieras hacerlo, me encantaría tener la oportunidad de conversar y hacer las cosas bien. No te estoy pidiendo que olvides todo ni que empecemos de cero como si nada hubiera pasado. Sé que no funciona así.</p>
+          <p>Quizá nunca llegues a abrir esta página, y también lo entiendo. Tal vez ya no quieras saber nada de mí. Si es así, no voy a convertir estas palabras en una excusa para insistir. Respeto tu tranquilidad, aunque me cueste aceptar que ya no estamos en el mismo lugar.</p>
+          <p>Solo espero que nunca olvides que fuiste el amor más bonito que he tenido y que siempre voy a guardar con cariño lo que vivimos. Si esta es la última vez que puedo decirte algo así, quería que supieras que lo nuestro sí fue importante para mí. De corazón, deseo que estés bien y que la vida te regale cosas hermosas.</p>
+          <p>Perdón por no haber sabido cuidarte cuando pude. Te extraño, Susy.</p>
+        </div>
+        <div class="sign">Con cariño,<br>Jonathan</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page music-page">
+    <div class="music-wrap">
+      <div class="section-top">
+        <div class="kicker">03 · Una melodía para acompañar</div>
+        <h2>Lo que no cabe en palabras,<br><em>a veces suena.</em></h2>
+        <p class="intro">También quería compartir contigo esta canción. La elegí pensando en todo lo que me trae a la memoria.</p>
+      </div>
+      <div class="music-box">
+        <div class="vinyl" id="vinyl"><span>♫</span></div>
+        <div class="music-title">Una canción para Susy</div>
+        <button id="musicToggle" class="music-button" type="button">♫　Reproducir canción</button>
+        <p id="musicHelp" class="music-help" aria-live="polite">La página intentará reproducirla al abrirse. Si el navegador no lo permite, toca el botón.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page closing">
+    <div class="kicker">Con mis mejores deseos</div>
+    <h2>Feliz Navidad,<br><em>Susy.</em></h2>
+    <p>Que la vida te abrace bonito. Que nunca te falten paz, salud, cariño y razones sinceras para sonreír. Eso te lo deseo de corazón.</p>
+    <div class="hero-star">✧　❄　✧</div>
+    <div class="closing-sign">Jonathan</div>
+    <div class="closing-foot">Hecho con sinceridad · Navidad 2026</div>
+  </section>
+</main>
+
+<nav class="page-nav" aria-label="Navegación">
+  <button id="backBtn" type="button" aria-label="Página anterior">←</button>
+  <span id="pageIndicator">1 / 9</span>
+  <button id="nextBtn" type="button" aria-label="Página siguiente">→</button>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+  <button id="closePhoto" class="close" type="button" aria-label="Cerrar">×</button>
+  <button id="prevPhoto" class="prev" type="button" aria-label="Foto anterior">‹</button>
+  <img id="bigPhoto" alt="Fotografía ampliada">
+  <button id="nextPhoto" class="next" type="button" aria-label="Foto siguiente">›</button>
+  <p id="bigCaption"></p>
+</div>
+<script>
+(() => {
+  "use strict";
+
+  // Fotografías: fotos/foto1.jpeg ... fotos/foto15.jpeg
+  const captions = [
+    "Hay sonrisas que se quedan con uno.",
+    "Qué bonito fue coincidir.",
+    "Lo sencillo también es inolvidable.",
+    "Hay momentos que merecen quedarse.",
+    "Gracias por los momentos compartidos.",
+    "Una parte bonita de tantos recuerdos.",
+    "Hay instantes que todavía me hacen sonreír.",
+    "Pequeños momentos que guardo con cariño.",
+    "Qué lindo fue vivir días como este.",
+    "Una foto, muchas cosas que recordar.",
+    "Algunas memorias siempre tendrán su lugar.",
+    "De esos recuerdos que aparecen sin avisar.",
+    "Lo bonito también se queda en la memoria.",
+    "Un momento más que agradezco haber vivido.",
+    "Con cariño, por todo lo que fue."
+  ];
+  // Acepta .jpeg, .jpg, .png o .webp para evitar que una extensión distinta oculte una foto.
+  const photoExtensions = ["jpeg", "jpg", "png", "webp"];
+  const photoPaths = Array.from({length:15}, (_,i) => `fotos/foto${i+1}.jpeg`);
+  const resolvedPhotoPaths = [...photoPaths];
+
+  function loadPhotoWithFallback(img, index, onMissing) {
+    let attempt = 0;
+    const candidates = photoExtensions.map(ext => `fotos/foto${index+1}.${ext}`);
+    img.onerror = () => {
+      attempt += 1;
+      if (attempt < candidates.length) {
+        img.src = candidates[attempt];
+      } else if (onMissing) {
+        onMissing();
+      }
+    };
+    img.onload = () => {
+      resolvedPhotoPaths[index] = img.src;
+    };
+    img.src = candidates[0];
+  }
+  const galleryIds = ["gallery1","gallery2","gallery3"];
+  const pages = [...document.querySelectorAll(".page")];
+  const indicator = document.getElementById("pageIndicator");
+  const back = document.getElementById("backBtn");
+  const next = document.getElementById("nextBtn");
+  const lightbox = document.getElementById("lightbox");
+  const bigPhoto = document.getElementById("bigPhoto");
+  const bigCaption = document.getElementById("bigCaption");
+  const song = document.getElementById("song");
+  const musicToggle = document.getElementById("musicToggle");
+  const musicHelp = document.getElementById("musicHelp");
+  const vinyl = document.getElementById("vinyl");
+  let pageIndex = 0;
+  let photoIndex = 0;
+
+  function showPage(n) {
+    pageIndex = Math.max(0, Math.min(pages.length - 1, n));
+    pages.forEach((page,i) => page.classList.toggle("active", i === pageIndex));
+    indicator.textContent = `${pageIndex+1} / ${pages.length}`;
+    back.disabled = pageIndex === 0;
+    next.disabled = pageIndex === pages.length - 1;
+  }
+
+  function renderGalleries() {
+    galleryIds.forEach((id,group) => {
+      const gallery = document.getElementById(id);
+      for (let j=0;j<5;j++) {
+        const index = group*5+j;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "memory";
+        card.setAttribute("aria-label",`Ver fotografía ${index+1}`);
+        const img = document.createElement("img");
+        img.alt = `Fotografía ${index+1}`;
+        img.loading = "lazy";
+        loadPhotoWithFallback(img, index, () => {
+          card.classList.add("missing");
+          card.textContent = `No se encontró foto${index+1}. Revisa su nombre y extensión.`;
+          card.disabled = true;
+        });
+        const caption = document.createElement("span");
+        caption.className = "caption";
+        caption.textContent = captions[index];
+        card.append(img,caption);
+        card.addEventListener("click", () => openPhoto(index));
+        gallery.appendChild(card);
+      }
+    });
+  }
+
+  function openPhoto(index) {
+    photoIndex = index;
+    updatePhoto();
+    lightbox.classList.add("open");
+  }
+  function updatePhoto() {
+    bigPhoto.src = resolvedPhotoPaths[photoIndex] || photoPaths[photoIndex];
+    bigCaption.textContent = captions[photoIndex];
+  }
+  function movePhoto(dir) {
+    photoIndex = (photoIndex + dir + 15) % 15;
+    updatePhoto();
+  }
+  function closePhoto() {
+    lightbox.classList.remove("open");
+    bigPhoto.removeAttribute("src");
+  }
+
+  function updateMusic() {
+    const playing = !song.paused;
+    musicToggle.textContent = playing ? "Ⅱ　Pausar canción" : "♫　Reproducir canción";
+    vinyl.classList.toggle("playing", playing);
+  }
+  async function tryPlayMusic() {
+    try {
+      await song.play();
+      musicHelp.textContent = "La canción está sonando.";
+      updateMusic();
+      return true;
+    } catch (err) {
+      musicHelp.textContent = "Tu navegador no permitió el inicio automático. Toca «Reproducir canción» para escucharla.";
+      updateMusic();
+      return false;
+    }
+  }
+
+  back.addEventListener("click", () => showPage(pageIndex-1));
+  next.addEventListener("click", () => showPage(pageIndex+1));
+  document.querySelectorAll(".next-page").forEach(b => b.addEventListener("click", () => {
+    showPage(pageIndex+1);
+    // El toque del visitante también permite intentar iniciar el audio.
+    if (song.paused) tryPlayMusic();
+  }));
+  document.getElementById("closePhoto").addEventListener("click",closePhoto);
+  document.getElementById("prevPhoto").addEventListener("click",() => movePhoto(-1));
+  document.getElementById("nextPhoto").addEventListener("click",() => movePhoto(1));
+  lightbox.addEventListener("click",e => { if(e.target === lightbox) closePhoto(); });
+  document.addEventListener("keydown",e => {
+    if(lightbox.classList.contains("open")){
+      if(e.key==="Escape") closePhoto();
+      if(e.key==="ArrowLeft") movePhoto(-1);
+      if(e.key==="ArrowRight") movePhoto(1);
+      return;
+    }
+    if(e.key==="ArrowRight") showPage(pageIndex+1);
+    if(e.key==="ArrowLeft") showPage(pageIndex-1);
+  });
+  musicToggle.addEventListener("click",async () => {
+    if(song.paused) await tryPlayMusic();
+    else { song.pause(); musicHelp.textContent="La canción está en pausa."; updateMusic(); }
+  });
+  song.addEventListener("play",updateMusic);
+  song.addEventListener("pause",updateMusic);
+  song.addEventListener("error",() => {
+    musicHelp.textContent="No se encontró audio/cancion.mp3. Comprueba el nombre y la ubicación del archivo.";
+  });
+
+  const sky = document.getElementById("sky");
+  for(let i=0;i<35;i++){
+    const f=document.createElement("span");
+    f.className="snow";
+    f.textContent=["✧","❄","·"][Math.floor(Math.random()*3)];
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=(8+Math.random()*12)+"px";
+    f.style.animationDuration=(10+Math.random()*16)+"s";
+    f.style.animationDelay=(-Math.random()*25)+"s";
+    sky.appendChild(f);
+  }
+
+  renderGalleries();
+  showPage(0);
+
+  // Se intenta reproducir al cargar. Si el navegador lo bloquea, se reintenta
+  // al primer toque/clic y queda disponible el botón manual.
+  window.addEventListener("load", () => { tryPlayMusic(); }, {once:true});
+  ["pointerdown","keydown","touchstart"].forEach(type => {
+    document.addEventListener(type, function firstInteraction(){
+      if(song.paused) tryPlayMusic();
+      document.removeEventListener(type,firstInteraction);
+    }, {once:true,passive:true});
+  });
+})();
+</script>
+</body>
 </html>
